@@ -1,0 +1,156 @@
+/* Listes déroulantes de la barre de recherche : ouverture au survol. */
+
+.filter-container {
+    overflow: visible;
+}
+
+/* Le menu doit rester au-dessus des champs voisins dans le flex. */
+.filter-select:hover,
+.filter-select.is-open,
+.filter-select:focus-within {
+    z-index: 90;
+}
+
+.search-filters .filter-group:hover {
+    transform: translateY(-3px);
+}
+
+.search-filters .filter-group:hover::after {
+    transform: scaleX(1);
+}
+
+.search-filters .filter-group:hover > label {
+    color: var(--accent) !important;
+    letter-spacing: 1.1px;
+}
+
+.filter-select .filter-select-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+        background-color 300ms ease,
+        transform 220ms var(--ease-out);
+}
+
+.filter-select .filter-select-trigger:hover,
+.filter-select.is-open .filter-select-trigger {
+    background: rgba(79, 125, 243, .07);
+}
+
+.filter-select-value {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.filter-select-caret {
+    flex-shrink: 0;
+    font-size: 11px;
+    color: var(--muted);
+    transition: transform 240ms var(--ease-out), color 240ms ease;
+}
+
+.filter-select.is-open .filter-select-caret {
+    transform: rotate(180deg);
+    color: var(--accent);
+}
+
+.filter-select-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 80;
+    padding-top: 6px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px) scale(.98);
+    pointer-events: none;
+    transition:
+        opacity 180ms ease,
+        transform 220ms var(--ease-out),
+        visibility 180ms ease;
+}
+
+.filter-select.is-open .filter-select-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+}
+
+.filter-select-options {
+    max-height: 260px;
+    margin: 0;
+    padding: 6px;
+    overflow-y: auto;
+    list-style: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 22px 54px rgba(2, 6, 16, .58);
+    animation: su-slide-down 200ms var(--ease-out) both;
+}
+
+.filter-select-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+    font-size: 13px;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+        background-color 160ms ease,
+        color 160ms ease,
+        transform 160ms ease;
+}
+
+.filter-select-option:hover,
+.filter-select-option.is-active {
+    background: var(--accent-soft);
+    color: var(--accent) !important;
+    transform: translateX(2px);
+}
+
+.filter-select-option.is-selected {
+    font-weight: 700;
+    color: var(--accent) !important;
+}
+
+.filter-select-option i {
+    font-size: 11px;
+}
+
+@media (max-width: 768px) {
+    .filter-select-options {
+        max-height: 220px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .filter-select-menu,
+    .filter-select-option {
+        animation: none !important;
+        transition: none !important;
+    }
+}

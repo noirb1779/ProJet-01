@@ -1,0 +1,417 @@
+{
+  "settings": {
+    "request_timeout": 20,
+    "delay_between_requests": 1.0,
+    "max_items_per_source": 100,
+    "respect_robots_txt": true,
+    "user_agent": "StageUpScraper/1.0 (+https://stageup.local)"
+  },
+  "sources": [
+    {
+      "name": "Amundi - Stages",
+      "enabled": true,
+      "type": "rss",
+      "country": "France",
+      "url": "https://jobs.amundi.com/handlers/offerRss.ashx?LCID=1036&Rss_Contract=579",
+      "category": "Stage",
+      "company": "Amundi",
+      "sector": "Finance",
+      "fields": {
+        "title": "title",
+        "link": "link",
+        "description": "description",
+        "company": "Amundi",
+        "location": "category[-1]",
+        "published": "pubDate",
+        "type": ["category[-2]", "title"],
+        "sector": "category[0]"
+      }
+    },
+    {
+      "name": "APAVE",
+      "enabled": true,
+      "type": "rss",
+      "country": "France",
+      "url": "https://www.apave-emplois.com/handlers/offerRss.ashx?LCID=1036",
+      "category": "Emploi",
+      "company": "APAVE",
+      "fields": {
+        "title": "title",
+        "link": "link",
+        "description": "description",
+        "company": "APAVE",
+        "location": "category[-1]",
+        "published": "pubDate",
+        "type": ["category[-2]", "title"],
+        "sector": "category[0]"
+      }
+    },
+    {
+      "name": "Air France Recrutement",
+      "enabled": true,
+      "type": "rss",
+      "country": "France",
+      "url": "https://recrutement.airfrance.com/handlers/offerRss.ashx?LCID=1036",
+      "category": "Emploi",
+      "company": "Air France",
+      "sector": "Transport",
+      "fields": {
+        "title": "title",
+        "link": "link",
+        "description": "description",
+        "company": "Air France",
+        "location": "category[-1]",
+        "published": "pubDate",
+        "type": ["category[-2]", "title"],
+        "sector": "category[0]"
+      }
+    },
+    {
+      "name": "Passerelles Économie",
+      "enabled": true,
+      "type": "rss",
+      "country": "France",
+      "url": "https://passerelles.economie.gouv.fr/handlers/offerRss.ashx?LCID=1036",
+      "category": "Emploi",
+      "company": "Ministère de l'Économie",
+      "sector": "Administration publique",
+      "fields": {
+        "title": "title",
+        "link": "link",
+        "description": "description",
+        "company": "Ministère de l'Économie",
+        "location": "category[-1]",
+        "published": "pubDate",
+        "type": ["category[-2]", "title"],
+        "sector": "category[0]"
+      }
+    },
+    {
+      "name": "We Work Remotely - Programmation",
+      "enabled": true,
+      "type": "rss",
+      "country": "États-Unis",
+      "url": "https://weworkremotely.com/categories/remote-programming-jobs.rss",
+      "category": "Emploi",
+      "sector": "Informatique",
+      "fields": {
+        "title": "title",
+        "link": "link",
+        "description": "description",
+        "company": { "path": "title", "regex": "^([^:]+):" },
+        "location": "region",
+        "country": ["country", "region"],
+        "published": "pubDate",
+        "type": "type",
+        "sector": "category"
+      }
+    },
+    {
+      "name": "Python.org Jobs",
+      "enabled": true,
+      "type": "rss",
+      "country": "International",
+      "url": "https://www.python.org/jobs/feed/rss/",
+      "category": "Emploi",
+      "company": "Python.org",
+      "sector": "Informatique",
+      "fields": {
+        "title": "title",
+        "link": "link",
+        "description": "description",
+        "location": { "path": "description", "regex": "(?s)^([^<\\n]+)" },
+        "country": { "path": "description", "regex": "(?s)^([^<\\n]+)" },
+        "published": "pubDate"
+      }
+    },
+    {
+      "name": "Job Bank Canada",
+      "enabled": true,
+      "type": "rss",
+      "country": "Canada",
+      "url": "https://www.jobbank.gc.ca/jobsearch/feed/jobSearchRSSfeed?sort=D",
+      "category": "Emploi",
+      "company": "Job Bank Canada",
+      "fields": {
+        "title": "title",
+        "link": ["link@href", "link"],
+        "description": ["summary", "description"],
+        "company": { "path": "summary", "regex": "(?:Employer\\s*:|Employer[^>]*>)\\s*([^<]+)" },
+        "location": { "path": "summary", "regex": "(?:Location\\s*:|Location[^>]*>)\\s*([^<]+)" },
+        "salary": { "path": "summary", "regex": "(?:Salary\\s*:|Salary[^>]*>)\\s*([^<]+)" },
+        "published": ["updated", "pubDate"],
+        "type": ["title", "category"]
+      }
+    },
+    {
+      "name": "ReliefWeb - Emplois humanitaires (Afrique)",
+      "enabled": false,
+      "type": "rss",
+      "country": "Afrique",
+      "url": "https://reliefweb.int/jobs/rss.xml",
+      "category": "Emploi",
+      "company": "ReliefWeb",
+      "fields": {
+        "title": "title",
+        "link": "link",
+        "description": "description",
+        "country": ["country", "title", "description"],
+        "published": "pubDate"
+      }
+    },
+    {
+      "name": "Fonction publique - Stages",
+      "enabled": true,
+      "type": "rss",
+      "country": "France",
+      "location": "France",
+      "url": "http://www.pass.fonction-publique.gouv.fr/flux/offres_stages",
+      "category": "Stage",
+      "company": "Fonction publique",
+      "sector": "Administration publique",
+      "fields": {
+        "title": "title",
+        "link": "link",
+        "description": ["encoded", "description"],
+        "country": ["title", "description"],
+        "published": "pubDate",
+        "date": "description",
+        "type": ["title", "description"]
+      }
+    },
+    {
+      "name": "Jobtenir - Econocom",
+      "enabled": true,
+      "type": "rss",
+      "country": "France",
+      "location": "France",
+      "url": "https://jobtenir.com/entreprises/econocom/flux.xml",
+      "category": "Emploi",
+      "company": "Econocom",
+      "sector": "Informatique",
+      "fields": {
+        "title": "title",
+        "link": ["link@href", "link"],
+        "description": ["summary", "encoded"],
+        "location": { "path": "summary", "regex": "(?s)^.*?·\\s*([^·]+)" },
+        "published": "updated",
+        "type": ["category", "title"]
+      }
+    },
+    {
+      "name": "YubHub",
+      "enabled": true,
+      "type": "rss",
+      "country": "France",
+      "location": "France",
+      "url": "https://feeds.yubhub.co/facet/country/france.rss",
+      "category": "Emploi",
+      "company": "YubHub",
+      "fields": {
+        "title": "title",
+        "link": "link",
+        "description": "description",
+        "company": { "path": "description", "regex": "(?s)^<p><strong>([^<]+)" },
+        "location": { "path": "description", "regex": "(?s)^<p><strong>[^<]+</strong>\\s*·\\s*([^<·]+)" },
+        "country": ["description", "title"],
+        "published": "pubDate",
+        "type": ["title", "description"],
+        "sector": "category"
+      }
+    },
+    {
+      "name": "YubHub",
+      "enabled": true,
+      "type": "rss",
+      "country": "International",
+      "urls": [
+        { "url": "https://feeds.yubhub.co/facet/internship/engineering.rss", "category": "Stage" },
+        { "url": "https://feeds.yubhub.co/facet/internship/healthcare.rss", "category": "Stage" },
+        { "url": "https://feeds.yubhub.co/facet/internship/finance.rss", "category": "Stage" },
+        { "url": "https://feeds.yubhub.co/facet/internship/marketing.rss", "category": "Stage" },
+        { "url": "https://feeds.yubhub.co/facet/internship/research.rss", "category": "Stage" },
+        { "url": "https://feeds.yubhub.co/facet/internship/it.rss", "category": "Stage" },
+        { "url": "https://feeds.yubhub.co/facet/graduate/engineering.rss", "category": "Emploi" },
+        { "url": "https://feeds.yubhub.co/facet/graduate/healthcare.rss", "category": "Emploi" }
+      ],
+      "company": "YubHub",
+      "fields": {
+        "title": "title",
+        "link": "link",
+        "description": "description",
+        "company": { "path": "description", "regex": "(?s)^<p><strong>([^<]+)" },
+        "location": { "path": "description", "regex": "(?s)^<p><strong>[^<]+</strong>\\s*·\\s*([^<·]+)" },
+        "country": ["description", "title"],
+        "published": "pubDate",
+        "type": ["title", "category"],
+        "sector": "category"
+      }
+    },
+    {
+      "name": "Jobweb Afrique",
+      "enabled": true,
+      "type": "rss",
+      "country": "Afrique",
+      "urls": [
+        { "url": "https://jobwebkenya.com/feed/", "country": "Kenya", "location": "Kenya" },
+        { "url": "https://www.jobwebghana.com/feed/", "country": "Ghana", "location": "Ghana" },
+        { "url": "https://jobwebuganda.com/feed/", "country": "Ouganda", "location": "Ouganda" },
+        { "url": "https://jobwebtanzania.com/feed/", "country": "Tanzanie", "location": "Tanzanie" },
+        { "url": "https://jobwebrwanda.com/feed/", "country": "Rwanda", "location": "Rwanda" },
+        { "url": "https://jobwebzambia.com/feed/", "country": "Zambie", "location": "Zambie" }
+      ],
+      "category": "Emploi",
+      "company": "Jobweb",
+      "fields": {
+        "title": "title",
+        "link": "link",
+        "description": ["encoded", "description"],
+        "company": { "path": "title", "regex": "\\bat\\s+([^<]+)$" },
+        "location": { "path": "description", "regex": "(?i)Location\\s*:?\\s*\\*?\\s*([^<*\\n]{2,120})" },
+        "country": ["title", "description"],
+        "published": "pubDate",
+        "type": ["title", "category"]
+      }
+    },
+    {
+      "name": "Emploi Rapide 24",
+      "enabled": true,
+      "type": "html",
+      "country": "International",
+      "urls": [
+        { "url": "https://emploirapide24.com/offres.html", "country": "International" },
+        { "url": "https://emploirapide24.com/emploi/offres-emploi-cote-d-ivoire.html", "country": "Côte d'Ivoire" },
+        { "url": "https://emploirapide24.com/emploi/offres-emploi-cameroun.html", "country": "Cameroun" },
+        { "url": "https://emploirapide24.com/emploi/offres-emploi-senegal.html", "country": "Sénégal" },
+        { "url": "https://emploirapide24.com/emploi/offres-emploi-rd-congo.html", "country": "République démocratique du Congo" },
+        { "url": "https://emploirapide24.com/emploi/offres-emploi-gabon.html", "country": "Gabon" },
+        { "url": "https://emploirapide24.com/emploi/offres-emploi-madagascar.html", "country": "Madagascar" },
+        { "url": "https://emploirapide24.com/emploi/offres-emploi-maroc.html", "country": "Maroc" },
+        { "url": "https://emploirapide24.com/emploi/offres-emploi-benin.html", "country": "Bénin" },
+        { "url": "https://emploirapide24.com/emploi/offres-emploi-burkina-faso.html", "country": "Burkina Faso" },
+        { "url": "https://emploirapide24.com/emploi/offres-emploi-tchad.html", "country": "Tchad" },
+        { "url": "https://emploirapide24.com/emploi/offres-emploi-togo.html", "country": "Togo" },
+        { "url": "https://emploirapide24.com/emploi/offres-emploi-tunisie.html", "country": "Tunisie" },
+        { "url": "https://emploirapide24.com/emploi/offres-emploi-canada.html", "country": "Canada" },
+        { "url": "https://emploirapide24.com/emploi/offres-emploi-niger.html", "country": "Niger" },
+        { "url": "https://emploirapide24.com/emploi/offres-emploi-centrafrique.html", "country": "République centrafricaine" },
+        { "url": "https://emploirapide24.com/emploi/offres-emploi-mali.html", "country": "Mali" },
+        { "url": "https://emploirapide24.com/emploi/offres-emploi-monde-teletravail.html", "country": "International" },
+        { "url": "https://emploirapide24.com/emploi/offres-emploi-etats-unis.html", "country": "États-Unis" }
+      ],
+      "category": "Emploi",
+      "company": "Emploi Rapide 24",
+      "item_selectors": [
+        "li:has(> a[href^='/offre/'])",
+        "li:has(a[href^='/offre/'])",
+        "div.job:has(a[href^='/offre/'])",
+        "a[href^='/offre/']"
+      ],
+      "fields": {
+        "title": [
+          { "selector": "a[href^='/offre/']", "attr": "text" },
+          { "selector": "self", "attr": "text" }
+        ],
+        "link": [
+          { "selector": "a[href^='/offre/']", "attr": "href" },
+          { "selector": "self", "attr": "href" }
+        ],
+        "description": { "selector": "self", "attr": "text" },
+        "country": { "selector": "self", "attr": "text" },
+        "location": { "selector": "self", "attr": "text", "regex": "·\\s*([^·]+?)\\s*·" },
+        "type": { "selector": "self", "attr": "text" }
+      },
+      "detail_page": {
+        "enabled": true,
+        "always": true,
+        "min_description_length": 90,
+        "max_pages": 250,
+        "selectors": ["article", "main", ".contenu", ".content", ".offre", "body"],
+        "strip_selectors": ["script", "style", "nav", "header", "footer", "aside", "form"]
+      }
+    },
+    {
+      "name": "Emploi Rapide 24 (via Jina Reader)",
+      "enabled": false,
+      "comment": "Alternative si le site est injoignable depuis ton réseau. Jina Reader interdit les robots génériques dans son robots.txt : cette source désactive volontairement robots.txt, à n'activer que si tu acceptes cette exception.",
+      "type": "markdown",
+      "country": "International",
+      "respect_robots_txt": false,
+      "source_url_prefix": "https://r.jina.ai/",
+      "fetch_prefix": "https://r.jina.ai/",
+      "urls": [
+        { "url": "https://r.jina.ai/https://emploirapide24.com/offres.html", "country": "International" },
+        { "url": "https://r.jina.ai/https://emploirapide24.com/emploi/offres-emploi-cote-d-ivoire.html", "country": "Côte d'Ivoire" },
+        { "url": "https://r.jina.ai/https://emploirapide24.com/emploi/offres-emploi-cameroun.html", "country": "Cameroun" },
+        { "url": "https://r.jina.ai/https://emploirapide24.com/emploi/offres-emploi-senegal.html", "country": "Sénégal" },
+        { "url": "https://r.jina.ai/https://emploirapide24.com/emploi/offres-emploi-rd-congo.html", "country": "République démocratique du Congo" },
+        { "url": "https://r.jina.ai/https://emploirapide24.com/emploi/offres-emploi-gabon.html", "country": "Gabon" },
+        { "url": "https://r.jina.ai/https://emploirapide24.com/emploi/offres-emploi-madagascar.html", "country": "Madagascar" },
+        { "url": "https://r.jina.ai/https://emploirapide24.com/emploi/offres-emploi-maroc.html", "country": "Maroc" },
+        { "url": "https://r.jina.ai/https://emploirapide24.com/emploi/offres-emploi-benin.html", "country": "Bénin" },
+        { "url": "https://r.jina.ai/https://emploirapide24.com/emploi/offres-emploi-burkina-faso.html", "country": "Burkina Faso" },
+        { "url": "https://r.jina.ai/https://emploirapide24.com/emploi/offres-emploi-tchad.html", "country": "Tchad" },
+        { "url": "https://r.jina.ai/https://emploirapide24.com/emploi/offres-emploi-togo.html", "country": "Togo" },
+        { "url": "https://r.jina.ai/https://emploirapide24.com/emploi/offres-emploi-tunisie.html", "country": "Tunisie" },
+        { "url": "https://r.jina.ai/https://emploirapide24.com/emploi/offres-emploi-canada.html", "country": "Canada" },
+        { "url": "https://r.jina.ai/https://emploirapide24.com/emploi/offres-emploi-niger.html", "country": "Niger" },
+        { "url": "https://r.jina.ai/https://emploirapide24.com/emploi/offres-emploi-centrafrique.html", "country": "République centrafricaine" },
+        { "url": "https://r.jina.ai/https://emploirapide24.com/emploi/offres-emploi-mali.html", "country": "Mali" },
+        { "url": "https://r.jina.ai/https://emploirapide24.com/emploi/offres-emploi-monde-teletravail.html", "country": "International" },
+        { "url": "https://r.jina.ai/https://emploirapide24.com/emploi/offres-emploi-etats-unis.html", "country": "États-Unis" }
+      ],
+      "category": "Emploi",
+      "company": "Emploi Rapide 24",
+      "item_pattern": "^\\s*\\*\\s+\\[([^\\]]+)\\]\\((https?://[^)]+/offre/[^)]+)\\)(.*)$",
+      "fields": {
+        "title": "title",
+        "link": "link",
+        "description": "description",
+        "company": { "path": "description", "regex": "^\\s*([^·]+?)\\s*·" },
+        "location": { "path": "description", "regex": "·\\s*([^·]+?)\\s*·" },
+        "country": "description",
+        "type": { "path": "description", "regex": "·\\s*([^·]+?)\\s*·\\s*Date limite" },
+        "date": { "path": "description", "regex": "Date limite\\s*:\\s*(\\d{4}-\\d{2}-\\d{2})" }
+      },
+      "detail_page": {
+        "enabled": true,
+        "always": true,
+        "type": "markdown",
+        "min_description_length": 90,
+        "max_pages": 250,
+        "stop_markers": ["## Offres similaires", "Source :"]
+      }
+    },
+    {
+      "name": "Exemple API JSON (à adapter)",
+      "enabled": false,
+      "type": "json",
+      "country": "France",
+      "url": "https://www.exemple.fr/api/offres",
+      "items_path": "results",
+      "fields": {
+        "title": "intitule",
+        "link": "url",
+        "description": "description",
+        "company": "entreprise.nom",
+        "location": "lieu",
+        "published": "date_publication"
+      }
+    },
+    {
+      "name": "Exemple page HTML (à adapter)",
+      "enabled": false,
+      "type": "html",
+      "country": "France",
+      "url": "https://www.exemple.fr/stages",
+      "item_selector": "article.offre",
+      "fields": {
+        "title": { "selector": "h2 a", "attr": "text" },
+        "link": { "selector": "h2 a", "attr": "href" },
+        "company": { "selector": ".entreprise", "attr": "text" },
+        "location": { "selector": ".lieu", "attr": "text" },
+        "description": { "selector": ".resume", "attr": "text" }
+      }
+    }
+  ]
+}

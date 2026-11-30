@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta
+      name="description"
+      content="Stage Up connecte les étudiants africains aux meilleures offres de stage, d'emploi et d'alternance. Créez votre profil, recevez des alertes et postulez en quelques clics."
+    />
+    <meta
+      name="keywords"
+      content="stage, emploi, alternance, offres, recrutement, Afrique, Cameroun, entreprises, étudiants"
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Stage Up" />
+    <meta property="og:title" content="Stage Up — Trouvez le stage de vos rêves" />
+    <meta
+      property="og:description"
+      content="Découvrez les opportunités de stage, d'emploi et d'alternance des entreprises africaines. Inscription gratuite et alertes personnalisées."
+    />
+    <meta property="og:image" content="/Assets/emmanuel-ikwuegbu-h5xEHzfepNk-unsplash.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <title>Stage Up — Connecter les talents aux opportunités</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('stageup-theme');
+          var light = saved
+            ? saved === 'light'
+            : window.matchMedia('(prefers-color-scheme: light)').matches;
+          document.documentElement.dataset.theme = light ? 'light' : 'dark';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "L'inscription est-elle gratuite ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui. Creer un compte etudiant est gratuit et donne acces a toutes les offres publiques, aux alertes par email et a la communaute."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Comment fonctionnent les alertes d'offres ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Indiquez un mot-cle, un type de contrat et une localisation. Nous comparons vos criteres aux nouvelles offres et vous envoyons un recapitulatif par email des qu'il y a une correspondance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Comment postuler a une offre ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cliquez sur une offre pour afficher sa description complete. Lorsque l'annonce provient d'un site partenaire, un lien vous mene directement a l'annonce originale pour candidater."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

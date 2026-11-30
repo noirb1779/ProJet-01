@@ -1,0 +1,25 @@
+/* --------------------------------------------------------------------------
+   Titres éditoriaux : police condensée, haute et très grasse.
+   Appliquée à tous les niveaux de titre, du grand au petit.
+   Chargée en dernier pour s'imposer aux règles de thème existantes.
+   -------------------------------------------------------------------------- */
+
+h1, h2, h3, h4, h5, h6 {
+    color: #FFFFFF !important;
+    font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    line-height: 1.08 !important;
+}
+
+/* Même les mots mis en évidence restent blanc pur dans un titre. */
+h1 :is(.accent-primary, .accent-secondary),
+h2 :is(.accent-primary, .accent-secondary),
+h3 :is(.accent-primary, .accent-secondary),
+h4 :is(.accent-primary, .accent-secondary),
+h5 :is(.accent-primary, .accent-secondary),
+h6 :is(.accent-primary, .accent-secondary) {
+    color: #FFFFFF !important;
+    background: none !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}

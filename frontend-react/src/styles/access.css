@@ -1,0 +1,86 @@
+/* ============================================================
+   ACCÈS — MESSAGE UNIFORME POUR LES ACTIONS PROTÉGÉES
+   ============================================================ */
+
+.access-gate {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 22px;
+    padding: 20px 22px;
+    border: 1px solid rgba(79, 125, 243, .3);
+    border-radius: 14px;
+    background: linear-gradient(150deg, rgba(28, 28, 38, .9), rgba(18, 18, 26, .9));
+}
+
+.access-gate.is-compact {
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: 10px;
+}
+
+.access-gate-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 17px;
+}
+
+.access-gate.is-compact .access-gate-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+}
+
+.access-gate-body {
+    flex: 1 1 240px;
+    min-width: 0;
+}
+
+.access-gate-body h3 {
+    margin: 0 0 4px;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.access-gate.is-compact .access-gate-body h3 { font-size: 13px; }
+
+.access-gate-body p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.access-gate-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.access-gate-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    font-size: 13px;
+}
+
+@media (max-width: 640px) {
+    .access-gate { padding: 16px; }
+    .access-gate-actions { width: 100%; }
+    .access-gate-actions .btn { flex: 1; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .access-gate-actions .btn { transition: none !important; }
+}

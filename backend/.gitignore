@@ -1,0 +1,12 @@
+# Environment variables
+.env
+
+# Django stuff
+db.sqlite3
+*.log
+*.pot
+*.pyc
+__pycache__/
+
+# Media files
+/media/
